@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Markov Chain Marketing Attribution &amp; Channel Optimization – Data Science Business Solutions</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../final_projects/bank_stress_testing.html" rel="next">
+<link href="../final_projects/insurance_fraud.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8d1e9c8a4cccff5a4a3950476cde1544.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-53b33dc4ea6ab2c6eb94d2938e163ad7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8d1e9c8a4cccff5a4a3950476cde1544.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="mermaid-theme" content="forest">
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="frame-src https://www.youtube.com">
+<!-- Add this to your Quarto _quarto.yml in the include-in-header section -->
+<script>
+function openDigitalProf() {
+  // Calculate window size to be responsive but reasonable
+  const width = Math.min(800, window.innerWidth * 0.8);
+  const height = Math.min(600, window.innerHeight * 0.8);
+  
+  // Calculate position to center the popup
+  const left = (window.innerWidth - width) / 2;
+  const top = (window.innerHeight - height) / 2;
+  
+  // Open the popup with the chatbot URL
+  const popup = window.open(
+    'http://ads1.datasci.vt.edu:7271',
+    'digitalProfessor',
+    `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+  );
+  
+  // Focus the popup if it opened successfully
+  if (popup) {
+    popup.focus();
+  }
+}
+
+// Add the Digital Professor button to every page when DOM is fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+  // Create container div
+  const digitalProfDiv = document.createElement('div');
+  digitalProfDiv.id = 'digital-prof-container';
+  digitalProfDiv.style.position = 'fixed';
+  digitalProfDiv.style.bottom = '20px';
+  digitalProfDiv.style.right = '20px';
+  digitalProfDiv.style.zIndex = '1000';
+  digitalProfDiv.style.cursor = 'pointer';
+  digitalProfDiv.style.textAlign = 'center';
+  digitalProfDiv.style.display = 'flex';
+  digitalProfDiv.style.flexDirection = 'column';
+  digitalProfDiv.style.alignItems = 'center';
+  digitalProfDiv.style.transition = 'transform 0.3s ease';
+  
+  // Create image
+  const img = document.createElement('img');
+  img.src = 'http://ads1.datasci.vt.edu/dsba/images/digital_professor_small.png';
+  img.width = 100;
+  img.height = 100;
+  img.alt = 'Digital Professor';
+  img.style.borderRadius = '50%';
+  
+  img.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+  
+  // Create label
+  const label = document.createElement('div');
+  label.textContent = 'Digital Prof';
+  label.style.marginTop = '5px';
+  label.style.fontWeight = 'bold';
+  label.style.fontSize = '14px';
+  
+  // Add hover effect
+  digitalProfDiv.addEventListener('mouseover', () => {
+    digitalProfDiv.style.transform = 'scale(1.05)';
+  });
+  
+  digitalProfDiv.addEventListener('mouseout', () => {
+    digitalProfDiv.style.transform = 'scale(1)';
+  });
+  
+  // Add click event
+  digitalProfDiv.addEventListener('click', openDigitalProf);
+  
+  // Assemble and add to page
+  digitalProfDiv.appendChild(img);
+  digitalProfDiv.appendChild(label);
+  document.body.appendChild(digitalProfDiv);
+});
+
+// Mouse Trail Effect - Red dot with red trails
+document.addEventListener('DOMContentLoaded', function() {
+  // Add CSS for trail dots
+  const style = document.createElement('style');
+  style.textContent = `
+    .cursor-trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #ff0000;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Dot object constructor
+  function Dot() {
+    this.x = 0;
+    this.y = 0;
+    this.node = (function() {
+      const n = document.createElement('div');
+      n.className = 'cursor-trail';
+      document.body.appendChild(n);
+      return n;
+    })();
+  }
+
+  // Update dot position
+  Dot.prototype.draw = function() {
+    this.node.style.left = this.x + 'px';
+    this.node.style.top = this.y + 'px';
+  };
+
+  // Initialize dots array and mouse position
+  const dots = [];
+  const mouse = { x: 0, y: 0 };
+
+  // Create trail dots (12 dots for a nice trail effect)
+  for (let i = 0; i < 12; i++) {
+    const d = new Dot();
+    dots.push(d);
+  }
+
+  // Track mouse position
+  document.addEventListener('mousemove', function(e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  // Animation loop
+  function animate() {
+    let x = mouse.x;
+    let y = mouse.y;
+
+    // Update each dot position with lag effect
+    dots.forEach(function(dot, index, dots) {
+      const nextDot = dots[index + 1] || dots[0];
+      dot.x = x;
+      dot.y = y;
+      dot.draw();
+      x += (nextDot.x - dot.x) * 0.6;
+      y += (nextDot.y - dot.y) * 0.6;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // Start animation
+  animate();
+});
+</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../final_projects/example_final_presentation.html">Final Projects</a></li><li class="breadcrumb-item"><a href="../final_projects/marketing_attribution.html"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">Markov Chain Marketing Attribution &amp; Channel Optimization</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Data Science Business Solutions</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Data Science Business Solutions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Course Structure &amp; Homework</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Final Project</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Resources</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Environment Setup, Tools &amp; Techniques</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Course Design, Environment and Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../provisioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Provisioning Your Environment</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">CRISP-DM Methodology</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CRISP-DM Methodology Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/model_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../crisp_dm/deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Retail - Customer Segmentation and Targeted Marketing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Business Opportunity Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/model_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../retail_segmentation_targeted_marketing/additional_resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Additional Resources</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Manufacturing - Production Planning</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Business Opportunity Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/model_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../manufacturing_production_planning/additional_resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Additional Resources</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Insurance - Claims Processing with NLP and Generative AI</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Business Opportunity Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/model_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../insurace_claims/additional_resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Additional Resources</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Energy - Predictive Maintenance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Business Opportunity Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/lego_wind_turbine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Assignment: Wind Turbine Build &amp; Data Capture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/model_evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../energy_predictive_maintenance/additional_resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Additional Resources</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Final Projects</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/example_final_presentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Example Final Presentation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/healthcare_triage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">ER Patient Triage Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/retail_assortment_planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">Retail Assortment Planning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/customer_sentiment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">55</span>&nbsp; <span class="chapter-title">Telecom Customer Sentiment Analysis &amp; Retention Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/network_intrusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">56</span>&nbsp; <span class="chapter-title">Network Intrusion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/insurance_fraud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">57</span>&nbsp; <span class="chapter-title">Insurance Fraud Detection &amp; Mitigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/marketing_attribution.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">Markov Chain Marketing Attribution &amp; Channel Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final_projects/bank_stress_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">59</span>&nbsp; <span class="chapter-title">Bank Stress Testing &amp; Capital Adequacy Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Primers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/sql_primer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">60</span>&nbsp; <span class="chapter-title">SQL Primer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/vibe_coding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">61</span>&nbsp; <span class="chapter-title">Vibe Coding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/jupyter_notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Jupyter Notebooks in VSCode</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/python_basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Python Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/python_modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Python Modules and Classes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/linux_basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">Linux Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/bash_scripting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">67</span>&nbsp; <span class="chapter-title">Bash Scripting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">68</span>&nbsp; <span class="chapter-title">Working with JSON in Data Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/rest_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">69</span>&nbsp; <span class="chapter-title">REST APIs for Data Scientists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/ml_classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">Machine Learning for Classification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Machine Learning for Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/linear_programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title">Linear Programming</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/fine_tuning_llms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Fine-tuning Local LLMs with Unsloth: A Practical Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/survival_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">74</span>&nbsp; <span class="chapter-title">Univariate Survival Models: Weibull</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/cox_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">75</span>&nbsp; <span class="chapter-title">Multivariate Survival Models: Cox Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/random_survival_forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">76</span>&nbsp; <span class="chapter-title">Multivariate Survival Models: Random Survival Forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/fourier_decomposition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">77</span>&nbsp; <span class="chapter-title">Fourier Decomposition: From Theory to Vibration Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/arima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">78</span>&nbsp; <span class="chapter-title">ARIMA Time Series Forecasting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../primers/regex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">79</span>&nbsp; <span class="chapter-title">Python Regex Primer 🐍</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Primer Homework Questions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">80</span>&nbsp; <span class="chapter-title">Week 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">81</span>&nbsp; <span class="chapter-title">Week 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">82</span>&nbsp; <span class="chapter-title">Week 3</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">83</span>&nbsp; <span class="chapter-title">Week 4</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">84</span>&nbsp; <span class="chapter-title">Week 5</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">85</span>&nbsp; <span class="chapter-title">Week 6</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">86</span>&nbsp; <span class="chapter-title">Week 7</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">87</span>&nbsp; <span class="chapter-title">Week 8</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">88</span>&nbsp; <span class="chapter-title">Week 9</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">89</span>&nbsp; <span class="chapter-title">Week 10</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">90</span>&nbsp; <span class="chapter-title">Week 11</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/week12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">91</span>&nbsp; <span class="chapter-title">Week 12</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../diagrams/ml_model_types_diagram.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">92</span>&nbsp; <span class="chapter-title">Machine Learning &amp; AI Model Types</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#markov-chain-marketing-attribution-channel-optimization" id="toc-markov-chain-marketing-attribution-channel-optimization" class="nav-link active" data-scroll-target="#markov-chain-marketing-attribution-channel-optimization"><span class="header-section-number">58.1</span> Markov Chain Marketing Attribution &amp; Channel Optimization</a>
+  <ul>
+  <li><a href="#business-overview" id="toc-business-overview" class="nav-link" data-scroll-target="#business-overview">Business Overview</a></li>
+  <li><a href="#opportunity-overview" id="toc-opportunity-overview" class="nav-link" data-scroll-target="#opportunity-overview">Opportunity Overview</a></li>
+  <li><a href="#general-approach" id="toc-general-approach" class="nav-link" data-scroll-target="#general-approach">General Approach</a></li>
+  <li><a href="#markov-chain-state-definition" id="toc-markov-chain-state-definition" class="nav-link" data-scroll-target="#markov-chain-state-definition">Markov Chain State Definition</a>
+  <ul class="collapse">
+  <li><a href="#core-states" id="toc-core-states" class="nav-link" data-scroll-target="#core-states">Core States</a></li>
+  <li><a href="#transition-matrix-example" id="toc-transition-matrix-example" class="nav-link" data-scroll-target="#transition-matrix-example">Transition Matrix Example</a></li>
+  </ul></li>
+  <li><a href="#attribution-methodology" id="toc-attribution-methodology" class="nav-link" data-scroll-target="#attribution-methodology">Attribution Methodology</a>
+  <ul class="collapse">
+  <li><a href="#removal-effect-calculation" id="toc-removal-effect-calculation" class="nav-link" data-scroll-target="#removal-effect-calculation">Removal Effect Calculation</a></li>
+  <li><a href="#markov-attribution-formula" id="toc-markov-attribution-formula" class="nav-link" data-scroll-target="#markov-attribution-formula">Markov Attribution Formula</a></li>
+  </ul></li>
+  <li><a href="#linear-programming-budget-optimization" id="toc-linear-programming-budget-optimization" class="nav-link" data-scroll-target="#linear-programming-budget-optimization">Linear Programming Budget Optimization</a>
+  <ul class="collapse">
+  <li><a href="#objective-function" id="toc-objective-function" class="nav-link" data-scroll-target="#objective-function">Objective Function</a></li>
+  <li><a href="#decision-variables" id="toc-decision-variables" class="nav-link" data-scroll-target="#decision-variables">Decision Variables</a></li>
+  <li><a href="#constraints" id="toc-constraints" class="nav-link" data-scroll-target="#constraints">Constraints</a></li>
+  <li><a href="#channel-performance-parameters" id="toc-channel-performance-parameters" class="nav-link" data-scroll-target="#channel-performance-parameters">Channel Performance Parameters</a></li>
+  </ul></li>
+  <li><a href="#dataset-structure" id="toc-dataset-structure" class="nav-link" data-scroll-target="#dataset-structure">Dataset Structure</a>
+  <ul class="collapse">
+  <li><a href="#journey_data-table" id="toc-journey_data-table" class="nav-link" data-scroll-target="#journey_data-table">journey_data table</a></li>
+  <li><a href="#channel_performance-table" id="toc-channel_performance-table" class="nav-link" data-scroll-target="#channel_performance-table">channel_performance table</a></li>
+  <li><a href="#budget_scenarios-table" id="toc-budget_scenarios-table" class="nav-link" data-scroll-target="#budget_scenarios-table">budget_scenarios table</a></li>
+  </ul></li>
+  <li><a href="#erd-diagram" id="toc-erd-diagram" class="nav-link" data-scroll-target="#erd-diagram">ERD Diagram</a></li>
+  <li><a href="#key-performance-indicators-kpis" id="toc-key-performance-indicators-kpis" class="nav-link" data-scroll-target="#key-performance-indicators-kpis">Key Performance Indicators (KPIs)</a>
+  <ul class="collapse">
+  <li><a href="#attribution-model-validation" id="toc-attribution-model-validation" class="nav-link" data-scroll-target="#attribution-model-validation">Attribution Model Validation</a></li>
+  <li><a href="#business-impact-metrics" id="toc-business-impact-metrics" class="nav-link" data-scroll-target="#business-impact-metrics">Business Impact Metrics</a></li>
+  </ul></li>
+  <li><a href="#core-analysis-questions" id="toc-core-analysis-questions" class="nav-link" data-scroll-target="#core-analysis-questions">Core Analysis Questions</a></li>
+  <li><a href="#implementation-approach" id="toc-implementation-approach" class="nav-link" data-scroll-target="#implementation-approach">Implementation Approach</a>
+  <ul class="collapse">
+  <li><a href="#data-generation-markov-modeling" id="toc-data-generation-markov-modeling" class="nav-link" data-scroll-target="#data-generation-markov-modeling">Data Generation &amp; Markov Modeling</a></li>
+  <li><a href="#linear-programming-optimization" id="toc-linear-programming-optimization" class="nav-link" data-scroll-target="#linear-programming-optimization">Linear Programming Optimization</a></li>
+  <li><a href="#business-analysis-validation" id="toc-business-analysis-validation" class="nav-link" data-scroll-target="#business-analysis-validation">Business Analysis &amp; Validation</a></li>
+  </ul></li>
+  <li><a href="#expected-business-value" id="toc-expected-business-value" class="nav-link" data-scroll-target="#expected-business-value">Expected Business Value</a></li>
+  <li><a href="#sample-optimization-results" id="toc-sample-optimization-results" class="nav-link" data-scroll-target="#sample-optimization-results">Sample Optimization Results</a></li>
+  <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
+  <li><a href="#dataset-details" id="toc-dataset-details" class="nav-link" data-scroll-target="#dataset-details">Dataset Details</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../final_projects/example_final_presentation.html">Final Projects</a></li><li class="breadcrumb-item"><a href="../final_projects/marketing_attribution.html"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">Markov Chain Marketing Attribution &amp; Channel Optimization</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Markov Chain Marketing Attribution &amp; Channel Optimization</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="markov-chain-marketing-attribution-channel-optimization" class="level2" data-number="58.1">
+<h2 data-number="58.1" class="anchored" data-anchor-id="markov-chain-marketing-attribution-channel-optimization"><span class="header-section-number">58.1</span> Markov Chain Marketing Attribution &amp; Channel Optimization</h2>
+<section id="business-overview" class="level3">
+<h3 class="anchored" data-anchor-id="business-overview">Business Overview</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/markovian_metrics.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Markovian Metrics"><img src="images/markovian_metrics.png" class="img-fluid figure-img" style="width:35.0%" alt="Markovian Metrics"></a></p>
+<figcaption>Markovian Metrics</figcaption>
+</figure>
+</div>
+<p>The marketing analytics company <code>Markovian Metrics</code> helps e-commerce companies understand customer journey paths and optimize marketing channel investments using Markov chain attribution modeling.</p>
+</section>
+<section id="opportunity-overview" class="level3">
+<h3 class="anchored" data-anchor-id="opportunity-overview">Opportunity Overview</h3>
+<p>Marketing attribution using Markov chains involves modeling customer journeys as sequential state transitions between marketing channels, ultimately leading to conversion or abandonment. The primary challenge is understanding how different marketing channels contribute to conversions by analyzing their transition probabilities and removal effects. Unlike last-click attribution that gives all credit to the final touchpoint, Markov chain attribution considers the entire customer journey and calculates each channel’s true contribution based on how customer behavior changes when that channel is removed from the journey. The goal is to identify which channels are most effective at moving customers toward conversion and optimize marketing spend accordingly.</p>
+</section>
+<section id="general-approach" class="level3">
+<h3 class="anchored" data-anchor-id="general-approach">General Approach</h3>
+<ol type="1">
+<li><p><strong>Customer Journey State Modeling</strong> using Markov chains to represent transitions between marketing channels.</p>
+<ol type="a">
+<li>Define states as marketing channels plus start, conversion, and abandonment states</li>
+<li>Calculate transition probabilities between all channel states from historical journey data</li>
+<li>Model customer journey paths as sequences of state transitions</li>
+</ol></li>
+<li><p><strong>Markov Chain Attribution Calculation</strong> to quantify each channel’s contribution to conversions.</p>
+<ol type="a">
+<li>Calculate removal effects by measuring conversion probability changes when channels are removed</li>
+<li>Determine attribution weights based on how much each channel contributes to successful journeys</li>
+<li>Compare Markov attribution results to traditional last-click and first-click methods</li>
+</ol></li>
+<li><p><strong>Linear Programming Budget Optimization</strong> using Markov attribution insights to maximize conversions.</p>
+<ol type="a">
+<li>Formulate objective function to maximize total attributed conversions subject to budget constraints</li>
+<li>Define decision variables as spend allocation across marketing channels</li>
+<li>Apply constraints for minimum spend requirements, channel capacity limits, and total budget</li>
+<li>Solve optimization problem to find optimal budget allocation</li>
+</ol></li>
+</ol>
+</section>
+<section id="markov-chain-state-definition" class="level3">
+<h3 class="anchored" data-anchor-id="markov-chain-state-definition">Markov Chain State Definition</h3>
+<section id="core-states" class="level4">
+<h4 class="anchored" data-anchor-id="core-states">Core States</h4>
+<ul>
+<li><strong>Start</strong>: Beginning of customer journey</li>
+<li><strong>Paid Search</strong>: Google Ads, Bing Ads interactions</li>
+<li><strong>Social Media</strong>: Facebook, Instagram, LinkedIn interactions<br>
+</li>
+<li><strong>Email</strong>: Email marketing touchpoints</li>
+<li><strong>Direct</strong>: Direct website visits</li>
+<li><strong>Display</strong>: Banner ads, retargeting</li>
+<li><strong>Organic</strong>: SEO, content marketing, organic social</li>
+<li><strong>Conversion</strong>: Successful purchase or signup</li>
+<li><strong>Abandonment</strong>: Customer leaves without converting</li>
+</ul>
+</section>
+<section id="transition-matrix-example" class="level4">
+<h4 class="anchored" data-anchor-id="transition-matrix-example">Transition Matrix Example</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 17%">
+<col style="width: 9%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>From</th>
+<th>Paid Search</th>
+<th>Social</th>
+<th>Email</th>
+<th>Direct</th>
+<th>Display</th>
+<th>Organic</th>
+<th>Convert</th>
+<th>Abandon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td>0.25</td>
+<td>0.15</td>
+<td>0.05</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.15</td>
+<td>0.00</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td>Paid Search</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.05</td>
+<td>0.25</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.20</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td>Social</td>
+<td>0.20</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td>Email</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.30</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.25</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td>Direct</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.20</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.45</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td>Display</td>
+<td>0.15</td>
+<td>0.20</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td>Organic</td>
+<td>0.15</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.05</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="attribution-methodology" class="level3">
+<h3 class="anchored" data-anchor-id="attribution-methodology">Attribution Methodology</h3>
+<section id="removal-effect-calculation" class="level4">
+<h4 class="anchored" data-anchor-id="removal-effect-calculation">Removal Effect Calculation</h4>
+<p>For each channel, calculate the change in conversion probability when that channel is completely removed from the transition matrix:</p>
+<ol type="1">
+<li><strong>Baseline Conversion Rate</strong>: Calculate conversion probability with all channels present</li>
+<li><strong>Removal Scenario</strong>: Recalculate conversion probability with target channel removed</li>
+<li><strong>Removal Effect</strong>: Difference between baseline and removal scenario conversion rates</li>
+<li><strong>Attribution Weight</strong>: Channel’s removal effect as proportion of total removal effects</li>
+</ol>
+</section>
+<section id="markov-attribution-formula" class="level4">
+<h4 class="anchored" data-anchor-id="markov-attribution-formula">Markov Attribution Formula</h4>
+<pre><code>Attribution_Weight_i = (Conversion_Rate_baseline - Conversion_Rate_without_i) / Σ(all removal effects)</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>i</code> = specific marketing channel</li>
+<li><code>Conversion_Rate_baseline</code> = overall conversion rate with all channels</li>
+<li><code>Conversion_Rate_without_i</code> = conversion rate when channel i is removed</li>
+</ul>
+</section>
+</section>
+<section id="linear-programming-budget-optimization" class="level3">
+<h3 class="anchored" data-anchor-id="linear-programming-budget-optimization">Linear Programming Budget Optimization</h3>
+<section id="objective-function" class="level4">
+<h4 class="anchored" data-anchor-id="objective-function">Objective Function</h4>
+<p>Maximize total attributed conversions:</p>
+<pre><code>Maximize: Σ(spend_i × conversion_rate_i × attribution_weight_i)</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>spend_i</code> = budget allocated to channel i (decision variable)</li>
+<li><code>conversion_rate_i</code> = conversions per dollar spent in channel i</li>
+<li><code>attribution_weight_i</code> = Markov attribution weight for channel i</li>
+</ul>
+</section>
+<section id="decision-variables" class="level4">
+<h4 class="anchored" data-anchor-id="decision-variables">Decision Variables</h4>
+<ul>
+<li><code>x_paid_search</code> = monthly spend on paid search</li>
+<li><code>x_social</code> = monthly spend on social media</li>
+<li><code>x_email</code> = monthly spend on email marketing</li>
+<li><code>x_display</code> = monthly spend on display advertising</li>
+<li><code>x_organic</code> = monthly spend on organic/content marketing</li>
+</ul>
+</section>
+<section id="constraints" class="level4">
+<h4 class="anchored" data-anchor-id="constraints">Constraints</h4>
+<p><strong>Budget Constraint:</strong></p>
+<pre><code>x_paid_search + x_social + x_email + x_display + x_organic ≤ Total_Budget</code></pre>
+<p><strong>Minimum Spend Requirements:</strong></p>
+<pre><code>x_paid_search ≥ 5,000    (minimum viable campaign)
+x_social ≥ 2,000         (platform minimums)
+x_email ≥ 1,000          (tool and content costs)
+x_display ≥ 3,000        (creative and setup costs)
+x_organic ≥ 2,000        (content creation costs)</code></pre>
+<p><strong>Channel Capacity Limits:</strong></p>
+<pre><code>x_paid_search ≤ 50,000   (keyword competition saturation)
+x_social ≤ 30,000        (audience size limits)
+x_email ≤ 8,000          (list size constraints)
+x_display ≤ 25,000       (inventory availability)
+x_organic ≤ 15,000       (content production capacity)</code></pre>
+<p><strong>Strategic Constraints:</strong></p>
+<pre><code>x_paid_search ≥ 0.3 × Total_Budget    (maintain search presence)
+x_social + x_display ≤ 0.4 × Total_Budget    (limit experimental channels)</code></pre>
+</section>
+<section id="channel-performance-parameters" class="level4">
+<h4 class="anchored" data-anchor-id="channel-performance-parameters">Channel Performance Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 35%">
+<col style="width: 24%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Channel</th>
+<th>Conversion Rate per $1000</th>
+<th>Attribution Weight</th>
+<th>Min Spend</th>
+<th>Max Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paid Search</td>
+<td>18.0</td>
+<td>0.35</td>
+<td>$5,000</td>
+<td>$50,000</td>
+</tr>
+<tr class="even">
+<td>Social Media</td>
+<td>12.2</td>
+<td>0.15</td>
+<td>$2,000</td>
+<td>$30,000</td>
+</tr>
+<tr class="odd">
+<td>Email Marketing</td>
+<td>126.7</td>
+<td>0.25</td>
+<td>$1,000</td>
+<td>$8,000</td>
+</tr>
+<tr class="even">
+<td>Display Ads</td>
+<td>15.0</td>
+<td>0.10</td>
+<td>$3,000</td>
+<td>$25,000</td>
+</tr>
+<tr class="odd">
+<td>Organic Search</td>
+<td>58.0</td>
+<td>0.15</td>
+<td>$2,000</td>
+<td>$15,000</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note: Attribution weights from Markov chain analysis, conversion rates calculated from historical spend and attributed conversions</em></p>
+</section>
+</section>
+<section id="dataset-structure" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-structure">Dataset Structure</h3>
+<section id="journey_data-table" class="level4">
+<h4 class="anchored" data-anchor-id="journey_data-table">journey_data table</h4>
+<ul>
+<li><strong>customer_id</strong>: Unique customer identifier</li>
+<li><strong>journey_step</strong>: Sequential step number in customer journey (1, 2, 3, …)</li>
+<li><strong>channel</strong>: Marketing channel for this touchpoint</li>
+<li><strong>timestamp</strong>: When interaction occurred</li>
+<li><strong>session_duration</strong>: Time spent in this channel interaction</li>
+<li><strong>converted</strong>: Boolean indicating if customer eventually converted</li>
+<li><strong>conversion_value</strong>: Revenue if customer converted (null if no conversion)</li>
+<li><strong>customer_segment</strong>: Budget_Conscious, Premium_Shopper, Impulse_Buyer, Research_Heavy</li>
+</ul>
+</section>
+<section id="channel_performance-table" class="level4">
+<h4 class="anchored" data-anchor-id="channel_performance-table">channel_performance table</h4>
+<ul>
+<li><strong>channel</strong>: Marketing channel name</li>
+<li><strong>current_monthly_spend</strong>: Historical spend per channel</li>
+<li><strong>conversions_attributed</strong>: Conversions attributed via Markov chain analysis</li>
+<li><strong>cost_per_conversion</strong>: Spend divided by attributed conversions</li>
+<li><strong>min_monthly_spend</strong>: Minimum viable spend for channel</li>
+<li><strong>max_monthly_spend</strong>: Maximum effective spend (saturation point)</li>
+<li><strong>conversion_rate_per_1000</strong>: Attributed conversions per $1000 spent</li>
+</ul>
+</section>
+<section id="budget_scenarios-table" class="level4">
+<h4 class="anchored" data-anchor-id="budget_scenarios-table">budget_scenarios table</h4>
+<ul>
+<li><strong>scenario_id</strong>: Optimization scenario identifier</li>
+<li><strong>total_budget</strong>: Total monthly marketing budget</li>
+<li><strong>channel</strong>: Marketing channel</li>
+<li><strong>optimized_spend</strong>: Recommended spend from linear programming</li>
+<li><strong>predicted_conversions</strong>: Expected conversions at optimal spend</li>
+<li><strong>spend_change_pct</strong>: Percentage change from current allocation</li>
+</ul>
+</section>
+</section>
+<section id="erd-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="erd-diagram">ERD Diagram</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">erDiagram
+    CUSTOMER_JOURNEYS {
+        int customer_id PK "Primary Key"
+        int journey_step "Sequential step in journey"
+        varchar channel "Marketing channel name"
+        timestamp interaction_timestamp "When touchpoint occurred"
+        int session_duration_seconds "Time spent"
+        boolean eventually_converted "Did customer convert"
+        float conversion_value "Revenue if converted"
+        varchar customer_segment "Behavioral segment"
+        int days_since_start "Days from first touch"
+        varchar device_type "Mobile/Desktop/Tablet"
+    }
+    
+    CHANNEL_PERFORMANCE {
+        varchar channel PK "Channel name"
+        float current_monthly_spend "Historical spend"
+        int conversions_attributed "Markov attributed conversions"
+        float cost_per_conversion "Efficiency metric"
+        float min_monthly_spend "Minimum viable spend"
+        float max_monthly_spend "Saturation point"
+        float conversion_rate_per_1000 "Performance per $1000"
+        float attribution_weight "Markov attribution weight"
+    }
+    
+    BUDGET_SCENARIOS {
+        int scenario_id PK "Scenario identifier"
+        float total_budget "Total monthly budget"
+        varchar channel "Marketing channel"
+        float optimized_spend "LP recommended spend"
+        float predicted_conversions "Expected conversions"
+        float spend_change_pct "Change from current"
+    }
+    
+    CUSTOMER_JOURNEYS ||--o{ CHANNEL_PERFORMANCE : "interactions through"
+    CHANNEL_PERFORMANCE ||--o{ BUDGET_SCENARIOS : "optimized in"
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="key-performance-indicators-kpis" class="level3">
+<h3 class="anchored" data-anchor-id="key-performance-indicators-kpis">Key Performance Indicators (KPIs)</h3>
+<section id="attribution-model-validation" class="level4">
+<h4 class="anchored" data-anchor-id="attribution-model-validation">Attribution Model Validation</h4>
+<ul>
+<li><strong>Journey Completion Rate</strong>: Percentage of journeys ending in conversion vs abandonment</li>
+<li><strong>Attribution Stability</strong>: Consistency of channel weights across different time periods</li>
+<li><strong>Model Fit</strong>: How well transition probabilities predict actual customer behavior</li>
+</ul>
+</section>
+<section id="business-impact-metrics" class="level4">
+<h4 class="anchored" data-anchor-id="business-impact-metrics">Business Impact Metrics</h4>
+<ul>
+<li><strong>Channel Attribution Shifts</strong>: Difference between last-click and Markov attribution weights</li>
+<li><strong>Undervalued Channel Identification</strong>: Channels with high Markov attribution but low last-click credit</li>
+<li><strong>Budget Reallocation ROI</strong>: Predicted improvement from optimized channel investment</li>
+</ul>
+</section>
+</section>
+<section id="core-analysis-questions" class="level3">
+<h3 class="anchored" data-anchor-id="core-analysis-questions">Core Analysis Questions</h3>
+<ol type="1">
+<li><strong>Attribution Comparison</strong>: How do Markov chain attribution results differ from last-click attribution? Which channels are undervalued by traditional methods?</li>
+<li><strong>Optimization Impact</strong>: What is the potential improvement in total conversions from optimal budget allocation vs.&nbsp;current spending patterns? Which channels should receive more/less investment?</li>
+<li><strong>Sensitivity Analysis</strong>: How do optimal budget allocations change with different total budget levels? What happens to channel mix as budget increases or decreases?</li>
+<li><strong>Constraint Impact</strong>: How do minimum spend requirements and channel capacity limits affect the optimal solution? Which constraints are binding at the optimal allocation?</li>
+<li><strong>Customer Segment Optimization</strong>: Should budget allocation differ by customer segment based on their unique transition patterns? What’s the ROI of segment-specific targeting?</li>
+</ol>
+</section>
+<section id="implementation-approach" class="level3">
+<h3 class="anchored" data-anchor-id="implementation-approach">Implementation Approach</h3>
+<section id="data-generation-markov-modeling" class="level4">
+<h4 class="anchored" data-anchor-id="data-generation-markov-modeling">Data Generation &amp; Markov Modeling</h4>
+<ul>
+<li>Generate realistic customer journey sequences with varying lengths and patterns</li>
+<li>Create transition matrices that reflect realistic channel behavior</li>
+<li>Calculate Markov attribution weights using removal effect methodology</li>
+</ul>
+</section>
+<section id="linear-programming-optimization" class="level4">
+<h4 class="anchored" data-anchor-id="linear-programming-optimization">Linear Programming Optimization</h4>
+<ul>
+<li>Formulate LP problem with objective function and constraints</li>
+<li>Implement optimization using Python <code>pyomo</code> package with <code>cbc</code> solver</li>
+<li>Solve for optimal budget allocation under different scenarios</li>
+</ul>
+</section>
+<section id="business-analysis-validation" class="level4">
+<h4 class="anchored" data-anchor-id="business-analysis-validation">Business Analysis &amp; Validation</h4>
+<ul>
+<li>Compare current vs.&nbsp;optimal spending patterns and quantify improvement potential</li>
+<li>Perform sensitivity analysis on budget levels and constraint parameters</li>
+<li>Validate optimization results against business intuition and market constraints</li>
+</ul>
+</section>
+</section>
+<section id="expected-business-value" class="level3">
+<h3 class="anchored" data-anchor-id="expected-business-value">Expected Business Value</h3>
+<p>This integrated Markov chain attribution and linear programming optimization should provide:</p>
+<ul>
+<li><strong>Accurate Channel Valuation</strong>: True contribution measurement beyond last-click bias using removal effects</li>
+<li><strong>Optimal Budget Allocation</strong>: Mathematical optimization maximizing conversions within business constraints</li>
+<li><strong>Quantified ROI Improvement</strong>: Precise estimates of conversion gains from optimal vs.&nbsp;current spending</li>
+<li><strong>Strategic Decision Framework</strong>: Systematic approach for ongoing budget allocation decisions across changing market conditions</li>
+</ul>
+</section>
+<section id="sample-optimization-results" class="level3">
+<h3 class="anchored" data-anchor-id="sample-optimization-results">Sample Optimization Results</h3>
+<p>With a $65,000 monthly budget, the LP optimization might recommend:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 13%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Channel</th>
+<th>Current Spend</th>
+<th>Optimal Spend</th>
+<th>Change</th>
+<th>Predicted Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paid Search</td>
+<td>$25,000</td>
+<td>$28,000</td>
+<td>+12%</td>
+<td>+15% conversions</td>
+</tr>
+<tr class="even">
+<td>Email Marketing</td>
+<td>$3,000</td>
+<td>$8,000</td>
+<td>+167%</td>
+<td>+23% conversions</td>
+</tr>
+<tr class="odd">
+<td>Organic Search</td>
+<td>$5,000</td>
+<td>$12,000</td>
+<td>+140%</td>
+<td>+18% conversions</td>
+</tr>
+<tr class="even">
+<td>Social Media</td>
+<td>$18,000</td>
+<td>$10,000</td>
+<td>-44%</td>
+<td>-8% conversions</td>
+</tr>
+<tr class="odd">
+<td>Display Ads</td>
+<td>$12,000</td>
+<td>$7,000</td>
+<td>-42%</td>
+<td>-5% conversions</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>$63,000</strong></td>
+<td><strong>$65,000</strong></td>
+<td><strong>+3%</strong></td>
+<td><strong>+12% conversions</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="deliverables" class="level3">
+<h3 class="anchored" data-anchor-id="deliverables">Deliverables</h3>
+<ul>
+<li><strong>30-minute presentation</strong> for marketing leadership team focusing on attribution insights and budget recommendations</li>
+<li><strong>Jupyter notebook</strong> implementing complete Markov chain attribution methodology</li>
+<li><strong>Business impact analysis</strong> quantifying potential ROI improvements from optimized channel allocation</li>
+<li><strong>Technical documentation</strong> explaining Markov modeling approach and validation methodology</li>
+</ul>
+</section>
+<section id="dataset-details" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-details">Dataset Details</h3>
+<p>The synthetic dataset is located in <code>dw4</code> schema in <code>ads_db5</code>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="../final_projects/insurance_fraud.html" class="pagination-link" aria-label="Insurance Fraud Detection &amp; Mitigation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">57</span>&nbsp; <span class="chapter-title">Insurance Fraud Detection &amp; Mitigation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../final_projects/bank_stress_testing.html" class="pagination-link" aria-label="Bank Stress Testing &amp; Capital Adequacy Analysis">
+        <span class="nav-page-text"><span class="chapter-number">59</span>&nbsp; <span class="chapter-title">Bank Stress Testing &amp; Capital Adequacy Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data Science Business Solutions by Scott Mutchler</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
